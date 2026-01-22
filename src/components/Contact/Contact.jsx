@@ -1,5 +1,4 @@
-import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import React from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { motion } from "framer-motion";
@@ -7,90 +6,68 @@ import { HiOutlineMail, HiOutlinePhone } from "react-icons/hi";
 import { FaWhatsapp, FaLinkedinIn } from "react-icons/fa";
 
 const Contact = () => {
-  const form = useRef();
-  const [isSent, setIsSent] = useState(false);
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs
-      .sendForm(
-        "service_zlnjjz9",
-        "template_s4ef9j8",
-        form.current,
-        "Q5AiZyU7T1kkpYX0h"
-      )
-      .then(
-        () => {
-          setIsSent(true);
-          form.current.reset();
-          toast.success("Message sent successfully! ✅", {
-            position: "top-right",
-            autoClose: 3000,
-            theme: "dark",
-          });
-        },
-        () => {
-          toast.error("Failed to send message. Please try again.", {
-            position: "top-right",
-            autoClose: 3000,
-            theme: "dark",
-          });
-        }
-      );
-  };
-
   return (
     <section
       id="contact"
-      className="flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
+      className="relative flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
     >
       <ToastContainer />
 
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">CONTACT</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          I’d love to hear from you—reach out for any opportunities or questions!
-        </p>
+      {/* Background glow */}
+      <div className="pointer-events-none absolute inset-0 opacity-35">
+        <div className="absolute top-10 left-10 h-72 w-72 rounded-full bg-[#7c3aed]/25 blur-3xl" />
+        <div className="absolute bottom-10 right-10 h-72 w-72 rounded-full bg-[#0ea5e9]/20 blur-3xl" />
       </div>
 
-      {/* Premium 3D Contact Icons */}
+      {/* Section Title */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="grid grid-cols-2 sm:grid-cols-4 gap-10 mb-16"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="relative text-center mb-14"
+      >
+        <h2 className="text-4xl font-extrabold text-white">
+          <span className="bg-gradient-to-r from-[#7c3aed] via-[#0ea5e9] to-[#7c3aed] bg-clip-text text-transparent">
+            CONTACT
+          </span>
+        </h2>
+
+        <div className="w-28 h-[2px] bg-gradient-to-r from-[#7c3aed] via-[#0ea5e9] to-[#7c3aed] mx-auto mt-4 rounded-full opacity-90"></div>
+
+        <p className="text-white/60 mt-4 text-base sm:text-lg font-medium max-w-2xl mx-auto">
+          I’d love to hear from you—reach out for any opportunities or questions!
+        </p>
+      </motion.div>
+
+      {/* Contact Icons */}
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="relative grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10"
       >
         <ContactIcon
-          href="mailto:sunilvishwakarma8778@gmail.com?subject=Contact from Portfolio"
-          gradient="from-purple-600 to-pink-500"
-          shadow="shadow-purple-500/40"
+          href="mailto:sangamprasadprajapati@gmail.com?subject=Contact from Portfolio"
           icon={<HiOutlineMail />}
           label="Email Me"
         />
 
         <ContactIcon
-          href="tel:+917355757848"
-          gradient="from-green-500 to-emerald-600"
-          shadow="shadow-green-500/40"
+          href="tel:+918840362834"
           icon={<HiOutlinePhone />}
           label="Call Me"
         />
 
         <ContactIcon
-          href="https://wa.me/917355757848"
-          gradient="from-green-600 to-lime-500"
-          shadow="shadow-green-600/40"
+          href="https://wa.me/918840362834"
           icon={<FaWhatsapp />}
           label="WhatsApp"
         />
 
         <ContactIcon
-          href="https://www.linkedin.com"
-          gradient="from-blue-600 to-sky-500"
-          shadow="shadow-blue-500/40"
+          href="https://www.linkedin.com/in/sangam-prasad-prajapati-3221a7194/"
           icon={<FaLinkedinIn />}
           label="LinkedIn"
         />
@@ -99,49 +76,35 @@ const Contact = () => {
   );
 };
 
-/* 🔥 REUSABLE 3D CONTACT ICON COMPONENT */
-const ContactIcon = ({ href, gradient, shadow, icon, label }) => (
+/* Premium Neon Contact Icon */
+const ContactIcon = ({ href, icon, label }) => (
   <motion.a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="relative flex flex-col items-center gap-3"
-    initial={{ y: 0 }}
-    animate={{ y: [-6, 6, -6] }}
-    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+    className="group relative flex flex-col items-center gap-3"
+    whileHover={{ y: -6 }}
+    whileTap={{ scale: 0.98 }}
   >
-    {/* 🔮 3D Animated Glow */}
-    <motion.div
-      className="absolute w-24 h-24 rounded-full blur-2xl opacity-60"
-      animate={{ scale: [1, 1.3, 1], rotate: [0, 360] }}
-      transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(168,85,247,0.8), rgba(236,72,153,0.8))",
-      }}
-    />
+    {/* Glow */}
+    <div className="pointer-events-none absolute -inset-6 rounded-3xl opacity-0 blur-2xl transition group-hover:opacity-100 bg-gradient-to-r from-[#7c3aed]/35 to-[#0ea5e9]/30" />
 
-    {/* 🔮 Floating Blob */}
+    {/* Icon Card */}
     <motion.div
-      className="absolute w-20 h-20 rounded-full blur-2xl opacity-40"
-      animate={{ scale: [1.2, 1, 1.2], rotate: [360, 0] }}
-      transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(34,197,94,0.7), rgba(14,165,233,0.7))",
-      }}
-    />
-
-    {/* 🔥 Icon Card */}
-    <div
-      className={`relative z-10 w-20 h-20 rounded-2xl bg-gradient-to-br ${gradient}
-      flex items-center justify-center text-white text-4xl shadow-2xl ${shadow}
-      hover:scale-110 transition-transform duration-300`}
+      initial={{ y: 0 }}
+      animate={{ y: [-4, 4, -4] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      className="relative z-10 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
     >
-      {icon}
-    </div>
+      {/* Neon border */}
+      <div className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-transparent bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude] p-[2px] opacity-70" />
 
-    <span className="relative z-10 text-sm text-gray-300 font-medium">
+      <span className="text-3xl sm:text-4xl text-white/85 group-hover:text-white transition">
+        {icon}
+      </span>
+    </motion.div>
+
+    <span className="relative z-10 text-sm text-white/60 font-medium group-hover:text-white/80 transition">
       {label}
     </span>
   </motion.a>

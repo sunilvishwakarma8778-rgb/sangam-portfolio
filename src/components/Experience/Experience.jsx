@@ -1,78 +1,119 @@
 import React from "react";
-import { experiences } from "../../constants"; // Import your data
+import { experiences } from "../../constants";
+import { motion } from "framer-motion";
 
 const Experience = () => {
   return (
     <section
       id="experience"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-2"
+      className="relative py-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans"
     >
-      {/* Section Title */}
-      <div className="text-center mb-16">
-       <h2 className="text-4xl font-bold text-white">Experience & Training</h2>
-
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-       <p className="text-gray-400 mt-4 text-lg font-semibold">
-  My professional journey through internships and structured UI/UX training programs.
-</p>
-
+      {/* Background glow */}
+      <div className="pointer-events-none absolute inset-0 opacity-35">
+        <div className="absolute top-12 left-12 h-72 w-72 rounded-full bg-[#7c3aed]/25 blur-3xl" />
+        <div className="absolute bottom-12 right-12 h-72 w-72 rounded-full bg-[#0ea5e9]/20 blur-3xl" />
       </div>
 
-      {/* Experience Timeline */}
+      {/* Section Title */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="relative text-center mb-16"
+      >
+        <h2 className="text-4xl font-extrabold text-white">
+          <span className="bg-gradient-to-r from-[#7c3aed] via-[#0ea5e9] to-[#7c3aed] bg-clip-text text-transparent">
+            Experience
+          </span>
+        </h2>
+
+        <div className="w-32 h-[2px] bg-gradient-to-r from-[#7c3aed] via-[#0ea5e9] to-[#7c3aed] mx-auto mt-4 rounded-full opacity-90"></div>
+
+        <p className="text-white/60 mt-4 text-base sm:text-lg font-medium max-w-2xl mx-auto">
+          My professional journey through internships and structured UI/UX
+          training programs.
+        </p>
+      </motion.div>
+
+      {/* Timeline */}
       <div className="relative">
         {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full"></div>
+        <div className="absolute left-1/2 top-0 hidden sm:block -translate-x-1/2 w-[2px] h-full bg-gradient-to-b from-[#7c3aed] via-white/20 to-[#0ea5e9] opacity-60" />
+        <div className="absolute left-0 top-0 sm:hidden w-[2px] h-full bg-gradient-to-b from-[#7c3aed] via-white/20 to-[#0ea5e9] opacity-60" />
 
         {/* Experience Entries */}
-        {experiences.map((experience) => (
-          <div
-            key={experience.id}
-            className={`flex flex-col items-center mb-16`}
-          >
-            {/* Timeline Circle */}
-            {/* <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
-              <img
-                src={experience.img}
-                alt={experience.company}
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div> */}
+        <div className="space-y-10">
+          {experiences.map((experience, index) => {
+            const isLeft = index % 2 === 0;
 
-            {/* Content Section */}
-            <div
-              className={`w-full sm:max-w-3xl p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] mx-auto transform transition-transform duration-300 hover:scale-105`}
-            >
-              {/* Flex container for image and text */}
-              <div className="flex items-center space-x-6">
-                {/* Company Logo/Image */}
-                <div className="w-26 h-16 bg-white rounded-md overflow-hidden">
-                  <img
-                    src={experience.img}
-                    alt={experience.company}
-                    className="w-full h-full object-cover"
-                  />
+            return (
+              <motion.div
+                key={experience.id}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, ease: "easeOut" }}
+                className={`relative flex flex-col sm:flex-row items-center ${
+                  isLeft ? "sm:justify-start" : "sm:justify-end"
+                }`}
+              >
+                {/* Timeline Dot */}
+                <div
+                  className={`absolute ${
+                    isLeft ? "sm:left-1/2" : "sm:left-1/2"
+                  } left-0 top-8 sm:top-10 -translate-x-1/2`}
+                >
+                  <div className="h-4 w-4 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#0ea5e9] shadow-[0_0_18px_rgba(124,58,237,0.7)]" />
                 </div>
 
-                {/* Role, Company Name, and Date */}
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold text-white">
-                      {experience.role}
-                    </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
-                      {experience.company}
-                    </h4>
+                {/* Card */}
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className={`w-full sm:max-w-3xl rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.45)] overflow-hidden ${
+                    isLeft ? "sm:mr-auto" : "sm:ml-auto"
+                  }`}
+                >
+                  {/* Top glow line */}
+                  <div className="h-[2px] w-full bg-gradient-to-r from-[#7c3aed] via-[#0ea5e9] to-[#7c3aed] opacity-70" />
+
+                  <div className="p-5 sm:p-8">
+                    {/* Header */}
+                    <div className="flex items-center gap-5">
+                      {/* Company Logo */}
+                      <div className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl overflow-hidden border border-white/10 bg-white/10">
+                        <img
+                          src={experience.img}
+                          alt={experience.company}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+
+                      {/* Role + Company */}
+                      <div className="flex-1">
+                        <h3 className="text-lg sm:text-2xl font-semibold text-white">
+                          {experience.role}
+                        </h3>
+                        <h4 className="text-sm sm:text-base text-white/70">
+                          {experience.company}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-white/40 mt-1">
+                          {experience.date}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="mt-5 text-white/60 leading-relaxed">
+                      {experience.desc}
+                    </p>
                   </div>
-                  {/* Date at the bottom */}
-                  <p className="text-sm text-gray-500 mt-2">{experience.date}</p>
-                </div>
-              </div>
-
-              <p className="mt-4 text-gray-400">{experience.desc}</p>
-              
-            </div>
-          </div>
-        ))}
+                </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

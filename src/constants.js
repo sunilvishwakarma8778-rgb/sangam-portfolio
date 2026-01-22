@@ -12,8 +12,8 @@ import pr from "./assets/tech_logo/pr.png";
 import gpt from "./assets/tech_logo/gpt.png";
 import miro from "./assets/tech_logo/miro.png";
 // Experience Section Logo's
-import HCLogo from "./assets/company_logo/HC_logo.png";
-import PWskills from "./assets/company_logo/PW_logo.png"
+import HCLogo from "./assets/company_logo/tree.png";
+import PWskills from "./assets/company_logo/sukhela.svg"
 // Education Section Logo's
 import bit from "./assets/education_logo/BIT_logo.png";
 import hr from "./assets/education_logo/High_School_logo.png";
@@ -48,18 +48,18 @@ export const experiences = [
   {
     id: 0,
     img: HCLogo,
-    role: "Creative Designer",
-    company: "Hyper Cloud Digital Solutions",
-    date: "June 2025 - Present",
-    desc: "A summary of my hands-on internship experience, where I contributed to real-world projects and strengthened my design skills in a collaborative environment.",
+    role: "Pixel Tree Design Academy (Noida) ",
+    company: "2024–2025",
+    // date: "June 2025 - Present",
+    desc: "Designed digital assets logos brochures posters social media graphics Created responsive layouts for web and mobile using Figma/CanvaWorked with marketing team for campaigns and event creatives Built branding concepts + style guides",
   },
   {
     id: 1,
     img: PWskills,
-    role: "UI/UX Design Trainee",
-    company: "PW Skills",
+    role: "Intensive Creations (Delhi)",
+    company: "2019",
     date: "September 2025 - Present",
-    desc: "Completed a structured UI/UX design course focused on user research, wireframing, prototyping, design systems, and hands-on projects using Figma.",
+    desc: "Worked on front-end projects to improve UI quality Designed web interfaces using best practices (WordPress etc.) Improved user experience with clean layouts Gained strong hands-on practice in Photoshop",
   },
 ];
 
@@ -67,23 +67,23 @@ export const education = [
   {
     id: 0,
     img: bit,
-    school: "Surya College Of Education Miraganj, Khalilabad",
-    date: "2021-2023",
-    degree: "Bachlor of Art",
+    school: "Institute of Technology and Management, Gorakhpur",
+    date: "(2020–2023)",
+    degree: "B.Tech (IT) ",
   },
   {
     id: 1,
     img: hr,
-    school: "National Kala Academy, GORAKHPUR",
-    date: "2020-2021",
-    degree: "Intermediate in Science ",
+    school: "SRSSIC Arawan Jagdish",
+    date: "(2017)",
+    degree: "Intermediate (PCM)",
   },
   {
     id: 2,
     img: hr,
-    school: "National Kala Academy, GORAKHPUR",
-    date: "2018-2019",
-    degree: "State Board(X) - Matriculation ",
+    school: "St. Lawrence High School, Kolkata",
+    date: "(2014)",
+    degree: "High School (PCM) ",
   },
 ];
 
