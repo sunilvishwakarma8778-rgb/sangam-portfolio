@@ -99,7 +99,7 @@ const About = () => {
             <motion.a
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              href="https://drive.google.com/file/d/1Tp9uGCdvocYLmaxfOB1EDHF4tLkPytHC/view?usp=sharing"
+              href="https://drive.google.com/file/d/1zQDEZ89LZhRQ34fbRxdSfvXUpge28-Yi/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="relative inline-flex items-center justify-center rounded-full px-8 py-3 text-base sm:text-lg font-bold text-white border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden"
